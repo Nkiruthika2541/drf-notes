@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Notes App</title>
+</head>
+<body>
+  <h1>NOTES APPLICATION</h1>
+  
+  <button><a href="{% url 'home' %}">Home</a></button>
+  <button><a href="{% url 'create' %}">Create</a></button>
+  
+	{% block content %}
+  	{% for item in notes %}
+    	<p> <strong>Title : </strong>{{ item.title }}</p>
+    	<p><strong>Content : </strong> {{ item.content }}</p>
+    	<p>Date Created : {{ item.created_at }}</p>
+    	<br>
+    	<button><a href="{% url 'update' item.id %}">Update</a></button>
+    	<button><a href="{% url 'delete' item.id %}">Delete</a></button>
+  	{% empty %}
+    	<h3>No notes yet.</h3>
+  	{% endfor %}
+
+	{% endblock %}
+</body>
+</html>
